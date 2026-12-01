@@ -37,14 +37,17 @@ export class Habitos {
         this.salvar();
     }
 
-    private salvar() {
+    // A partir daqui comecei a usar localstorage para que a lista virasse texto
+    private salvar() { 
         localStorage.setItem(CHAVE, JSON.stringify(this.habitos()));
-    }
+    }  
+    // Aqui fiz esse comando para fosse salvo os habitos e impactos do usuario pois sem esse comando tudo que foi registrado seria perdido ao
+    //ao recarregar a pagina
 
-    private carregar(): Habito[] {
+    private carregar(): Habito[] { //este comando roda toda vez que é iniciada a pagina, tudo que foi salvo vai ser carregado e caso não tenha nada salvo apararece uma lista vazia
         const texto = localStorage.getItem(CHAVE);
         if (!texto) return [];
-         try {
+         try { //este comando é para caso o texto esteja com algum problema/quebrado, ele ira reiniciar com uma lista vazia
             return JSON.parse(texto);
          } catch {
             return [];
