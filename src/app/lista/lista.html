@@ -1,0 +1,12 @@
+<input placeholder="Novo hábito" [(ngModel)]="nome">
+<input type="number" placeholder="Impacto (litros)" [(ngModel)]="impacto">
+<button (click)="adicionar()">Adicionar</button>
+
+@for (h of servico.habitos(); track h.id) {
+  <app-card-habito
+    [habito]="h"
+    (concluir)="servico.concluir($event)"
+    (remover)="servico.remover($event)" />
+} @empty {
+  <p>Nenhum hábito ainda.</p>
+}

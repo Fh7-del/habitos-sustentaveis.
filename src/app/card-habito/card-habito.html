@@ -1,0 +1,5 @@
+<p [class.feito]="habito().concluido">
+    {{ habito().nome }}, impacto: {{ habito().impacto }}
+    <button (click)="concluir.emit(habito().id)">Concluir</button>
+    <button (click)="remover.emit(habito().id)">Remover</button>
+</p>

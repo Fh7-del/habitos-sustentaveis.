@@ -1,0 +1,19 @@
+<h2>Meu impacto</h2>
+<p>Hábitos cadastrados: {{ total() }}</p>
+<p>Hábitos concluídos: {{ concluidos() }}</p>
+<p>Impacto total economizado: {{ impactoTotal() }} litros</p>
+
+<h3>Meta semanal</h3>
+<label>
+  Meta (litros):
+  <input type="number"
+         [ngModel]="servico.meta()"
+         (ngModelChange)="servico.definirMeta($event)">
+</label>
+
+<progress [value]="impactoTotal()" [max]="servico.meta() || 1"></progress>
+<p>{{ percentual() }}% da meta</p>
+
+@if (percentual() >= 100) {
+  <p>Meta batida! Parabéns!</p>
+}
