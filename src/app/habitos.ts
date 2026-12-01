@@ -37,7 +37,7 @@ export class Habitos {
         this.salvar();
     }
 
-    // A partir daqui comecei a usar localstorage para que a lista virasse texto
+    // A partir daqui comecei a usar localstorage porque ele so armazena texto, ideal para armazenar a lista 
     private salvar() { 
         localStorage.setItem(CHAVE, JSON.stringify(this.habitos()));
     }  
